@@ -23,13 +23,13 @@ def show_warm_tip():
     window.title("宝宝")
     window.geometry(f"{window_width}x{window_height}+{x}+{y}")
 
-    tips = ['我想你了', '今天过的开心嘛', '期待和你见面','顺顺利利','早点休息']
+    tips = ['我想你了', '今天过的开心嘛', '期待和你见面','顺顺利利','早点休息', '♡']
     tip = random.choice(tips)
 
-    bg_colors = ['pink', 'skyblue','green','lavender','plum']
+    bg_colors = ['pink', 'lightskyblue','lavender','lavenderblush','plum', 'lightcyan', 'mistyrose']
     bg = random.choice(bg_colors)
 
-    tk.Label(window, text=tip, bg=bg, font=('微软雅黑',16), width=30, height=3).pack()
+    tk.Label(window, text=tip, bg=bg, font=('微软雅黑',14), width=30, height=3).pack()
 
     window.attributes('-topmost', True)
     window.protocol("WM_DELETE_WINDOW", close_all_windows)
@@ -45,7 +45,7 @@ def show_warm_tip():
 
 threads=[]
 
-for i in range(10):
+for i in range(50):
     t = threading.Thread(target=show_warm_tip)
     threads.append(t)
     time.sleep(0.005)
